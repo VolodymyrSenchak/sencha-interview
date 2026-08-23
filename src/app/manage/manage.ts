@@ -10,7 +10,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { AuthStore } from '../auth/auth-store';
-import { exportTopicsPdf, setInSet, toggleInSet } from '@core/utils';
+import { exportTopicsJson, exportTopicsPdf, setInSet, toggleInSet } from '@core/utils';
 import { InterviewStore } from '@core/store';
 import { Question, SubQuestion, Topic } from '@core/models';
 import { CodeEditorDialog, CodeEditorDialogData } from './code-editor-dialog';
@@ -91,6 +91,10 @@ export class Manage {
 
   protected exportPdf(): void {
     void exportTopicsPdf(this.topicsStore.topics());
+  }
+
+  protected exportJson(): void {
+    exportTopicsJson(this.topicsStore.topics());
   }
 
   protected saveToCloud(): void {

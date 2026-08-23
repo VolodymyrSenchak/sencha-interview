@@ -21,6 +21,14 @@
       <mat-icon>picture_as_pdf</mat-icon>
       Export PDF
     </button>
+    <button
+      matButton="outlined"
+      [disabled]="topicsStore.topics().length === 0"
+      (click)="exportJson()"
+    >
+      <mat-icon>data_object</mat-icon>
+      Export questions as JSON
+    </button>
     @if (auth.isLoggedIn()) {
       <button
         [matButton]="store.hasUnsavedChanges() ? 'filled' : 'outlined'"
